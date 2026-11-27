@@ -96,7 +96,7 @@ Both examples provide the same configuration and ranging functions.
 | `0` | ANCHOR | Local ID 1 |
 
 The examples read the model and firmware version, save RANGING, Group 1, 850K,
-and BOOT APP, then print distance and state once per second. These settings persist
+and BOOT APP, then print distance and state every 200 ms. These settings persist
 across power cycles.
 
 ```text
@@ -196,7 +196,7 @@ Call `readData(activeConfig, data)` in `loop()` with a configuration snapshot th
 has been saved and applied. This fragment reads the single-Anchor setup above:
 
 ```cpp
-delay(1000);
+delay(200);
 UWB2ProData data;
 if (!unit.readData(activeConfig, data)) {
     Serial.println(unit.lastError());
@@ -242,6 +242,9 @@ confirms that the new interface is available.
 
 [Unit_UWB2Pro_Demo](examples/Unit_UWB2Pro_Demo) uses M5Unified/M5GFX with the M5Stack
 Basic host's 320×240 display and three buttons.
+
+The live data page queries measurements at a default 200 ms interval. Actual new
+measurements depend on the Unit's ranging cycle. Pause and Details suspend data queries.
 
 Select UART or I2C on the home page; for I2C, select the target address first.
 The connection page displays **Firmware Version**. **Continue** checks the Unit's

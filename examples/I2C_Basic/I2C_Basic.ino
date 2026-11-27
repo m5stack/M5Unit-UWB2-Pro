@@ -92,7 +92,7 @@ void setup()
 
 void loop()
 {
-    delay(1000);
+    delay(200);
     if (!ready) return;
 
     UWB2ProData data;

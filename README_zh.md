@@ -92,7 +92,7 @@ UART 和 I2C 共用信号引脚，主机初始化方式应与 Unit 当前设置�
 | `0` | ANCHOR（基站） | 本机 ID 为 1 |
 
 示例读取型号和固件版本，保存 RANGING、Group 1、850K、BOOT APP 配置，
-随后每秒打印一次距离和状态。上述配置会保留至下次上电。
+随后每 200ms 打印一次距离和状态。上述配置会保留至下次上电。
 
 ```text
 Anchor 1: distance=123 cm, state=Valid
@@ -186,7 +186,7 @@ if (!unit.getConfig(activeConfig)) {
 下面的片段适用于前述单基站测距配置：
 
 ```cpp
-delay(1000);
+delay(200);
 UWB2ProData data;
 if (!unit.readData(activeConfig, data)) {
     Serial.println(unit.lastError());
@@ -228,6 +228,9 @@ if (distance.state == UWB2ProState::Valid) {
 
 [Unit_UWB2Pro_Demo](examples/Unit_UWB2Pro_Demo) 使用 M5Unified/M5GFX，
 适配 M5Stack Basic 主机的 320×240 屏幕和三个按键。
+
+实时数据页默认每 200ms 查询一次测量结果；新测量值的产生频率取决于模块测距轮次。
+暂停或进入详情页时停止数据查询。
 
 首页选择 UART 或 I2C；I2C 先选择目标地址。连接后显示 **Firmware Version**。
 选择 **Continue** 后，若 Unit 正在运行应用则进入对应的数据页；若处于 SETUP 则进入设置菜单。

@@ -30,7 +30,7 @@ private:
     static constexpr int kSDA                 = 21;
     static constexpr int kSCL                 = 22;
     static constexpr uint32_t kI2CFrequency   = 100000;
-    static constexpr uint32_t kDataIntervalMs = 1000;
+    static constexpr uint32_t kDataIntervalMs = 200;
     static constexpr uint16_t kBackground     = 0xF7BE;
     static constexpr uint16_t kSurface        = TFT_WHITE;
     static constexpr uint16_t kText           = 0x2124;
